@@ -25,8 +25,14 @@ SECRET_KEY = 'django-insecure-%5!0!@$m(@*ilnh6sv5nmls)q)dkx$e0^br@12t_+95ejkh)$9
 # SECURITY WARNING: don't run with debug turned on in production!
 DEBUG = True
 
-ALLOWED_HOSTS = []
-
+ALLOWED_HOSTS = [
+    "localhost",
+    "127.0.0.1",
+    "student-info-collector.vercel.app",
+]
+CSRF_TRUSTED_ORIGINS = [
+    "https://student-info-collector.vercel.app",
+]
 
 # Application definition
 
