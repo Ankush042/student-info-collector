@@ -1,0 +1,114 @@
+
+{% extends 'students/base.html' %}
+
+{% block title %}Students | Student Info Collector{% endblock %}
+
+{% block content %}
+
+<div class="mb-8">
+
+    <div class="flex flex-col md:flex-row md:items-center md:justify-between gap-4">
+
+        <div>
+            <h2 class="text-3xl font-bold text-slate-800">
+                Registered Students
+            </h2>
+
+            <p class="text-slate-500 mt-2">
+                List of all students registered for the workshop.
+            </p>
+        </div>
+
+        <div class="bg-blue-100 text-blue-700 px-5 py-3 rounded-xl font-semibold">
+            Total Students: {{ total }}
+        </div>
+
+    </div>
+
+</div>
+
+{% if students %}
+
+<div class="overflow-x-auto rounded-xl border border-slate-200">
+
+    <table class="w-full text-left border-collapse">
+
+        <thead>
+            <tr class="bg-gradient-to-r from-blue-600 to-indigo-600 text-white">
+
+                <th class="px-5 py-4 font-semibold">No.</th>
+                <th class="px-5 py-4 font-semibold">Full Name</th>
+                <th class="px-5 py-4 font-semibold">Email</th>
+                <th class="px-5 py-4 font-semibold">Age</th>
+                <th class="px-5 py-4 font-semibold">Course</th>
+                <th class="px-5 py-4 font-semibold">City</th>
+
+            </tr>
+        </thead>
+
+        <tbody class="divide-y divide-slate-200">
+
+            {% for student in students %}
+
+            <tr class="hover:bg-blue-50 transition">
+
+                <td class="px-5 py-4 text-slate-600">
+                    {{ forloop.counter }}
+                </td>
+
+                <td class="px-5 py-4 font-semibold text-slate-800">
+                    {{ student.name }}
+                </td>
+
+                <td class="px-5 py-4 text-slate-600">
+                    {{ student.email }}
+                </td>
+
+                <td class="px-5 py-4 text-slate-600">
+                    {{ student.age }}
+                </td>
+
+                <td class="px-5 py-4">
+                    <span class="bg-indigo-100 text-indigo-700 px-3 py-1 rounded-full text-sm font-medium">
+                        {{ student.course }}
+                    </span>
+                </td>
+
+                <td class="px-5 py-4 text-slate-600">
+                    {{ student.city }}
+                </td>
+
+            </tr>
+
+            {% endfor %}
+
+        </tbody>
+
+    </table>
+
+</div>
+
+{% else %}
+
+<div class="text-center py-16 bg-slate-50 rounded-xl border border-dashed border-slate-300">
+
+    <div class="text-5xl mb-4">📭</div>
+
+    <h3 class="text-xl font-semibold text-slate-700 mb-2">
+        No Students Found
+    </h3>
+
+    <p class="text-slate-500 mb-6">
+        There are no registered students yet.
+    </p>
+
+    <a href="{% url 'add_student' %}"
+       class="inline-block bg-blue-600 hover:bg-blue-700 text-white px-6 py-3 rounded-lg font-semibold transition">
+        + Add First Student
+    </a>
+
+</div>
+
+{% endif %}
+
+{% endblock %}
